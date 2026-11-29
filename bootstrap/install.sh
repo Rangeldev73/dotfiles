@@ -140,7 +140,7 @@ step "Linking dotfiles with GNU Stow"
 cd "$REPO"
 for dir in */; do
     pkg="${dir%/}"
-    [[ "$pkg" == "bootstrap" ]] && continue
+    [[ "$pkg" == "bootstrap" || "$pkg" == "assets" ]] && continue
     # Real files that would block the links are moved to a backup folder.
     # Two message formats: older stow ("existing target is neither a link nor
     # a directory: FILE") and stow 2.4+ ("cannot stow ... over existing target
