@@ -165,6 +165,18 @@ step "Installing system files (bootstrap/files and bootstrap/files-$PROFILE -> /
 install_tree "$HERE/files"
 install_tree "$HERE/files-$PROFILE"
 
+# ---------------------------------------------------------------- sudo rule
+# Lets game-run (stow package games) change the platform profile. Checked with
+# visudo first: a broken file in /etc/sudoers.d can disable sudo.
+if [[ "$PROFILE" == loq ]]; then
+    step "Installing the sudo rule for game-run"
+    if sudoers_check="$(/usr/bin/visudo -cf "$HERE/sudoers/20-game-run" 2>&1)"; then
+        run sudo install -Dm440 "$HERE/sudoers/20-game-run" /etc/sudoers.d/20-game-run
+    else
+        warn "invalid sudo rule, not installed: $sudoers_check"
+    fi
+fi
+
 # ---------------------------------------------------------------- autologin
 # Only behind LUKS: the passphrase at boot already proves who you are.
 if [[ "$PROFILE" == loq ]]; then

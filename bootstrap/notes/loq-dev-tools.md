@@ -189,4 +189,16 @@ Desktop, Steam (multilib, prime-run).
 - Verified: Onikura Demo (Windows game, Proton) with prime-run %command% runs
   smoothly; nvidia-smi showed Onikura.exe as a C+G process on the
   RTX 4050 (35 % use). Use nvidia-smi only once to check, never in a loop.
+- game-run (stow package games, 2026-12-25): wrapper that sets
+  platform_profile to performance while the game runs (only on AC), starts it
+  with prime-run and restores the previous profile at the end. Launch option:
+  game-run %command%
+  - Why not GameMode: the Arch package (1.8.2) has no platform profile helper.
+  - Why sudo: the sysfs file is root-only. bootstrap/sudoers/20-game-run allows
+    only that exact tee command. Undo: sudo rm /etc/sudoers.d/20-game-run
+  - If the script is killed (SIGKILL), the profile stays in performance until
+    the next reboot or TLP profile change.
+- Marvel's Spider-Man Remastered: VKD3D_FRAME_RATE=72 game-run %command%
+  (72 = half of the 144 Hz panel). High preset, ray tracing off.
+  Verified 2026-12-25: performance while the game runs, balanced after closing.
 - Optional, not installed: ntsync-autoload (Steam optdepend for NTSync).

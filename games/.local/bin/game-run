@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Run a game on the NVIDIA GPU with the "performance" platform profile, then
+# put the previous profile back when the game closes.
+# Steam launch option: game-run %command%
+# Needs the sudo rule in bootstrap/sudoers/20-game-run. Without it the game
+# still starts, only without the profile change.
+set -uo pipefail
+
+PROFILE_FILE="/sys/firmware/acpi/platform_profile"
+AC_FILE="/sys/class/power_supply/ACAD/online"
+
+if (($# == 0)); then
+    echo "Usage: game-run <command> [args...]" >&2
+    exit 1
+fi
+
+current_profile() { cat "$PROFILE_FILE" 2>/dev/null; }
+
+# sudo -n never asks for a password: it fails instead of hanging the game.
+set_profile() {
+    printf '%s\n' "$1" | /usr/bin/sudo -n /usr/bin/tee "$PROFILE_FILE" >/dev/null
+}
+
+previous=""
+
+restore_profile() {
+    # Restore only if nobody changed it meanwhile (TLP switches the profile
+    # when the charger is unplugged, and that choice must win).
+    if [[ -n "$previous" && "$(current_profile)" == "performance" ]]; then
+        set_profile "$previous" || echo "game-run: could not restore '$previous'" >&2
+    fi
+}
+trap restore_profile EXIT
+# Keep this script alive until the game ends, so the restore always runs.
+trap : INT TERM HUP
+
+# Only on AC power: on battery TLP stays in charge.
+if [[ "$(cat "$AC_FILE" 2>/dev/null)" == "1" ]]; then
+    before="$(current_profile)"
+    if [[ -n "$before" && "$before" != "performance" ]]; then
+        if set_profile performance; then
+            previous="$before"
+        else
+            echo "game-run: could not set the performance profile (sudo rule missing?)" >&2
+        fi
+    fi
+fi
+
+prime-run "$@"

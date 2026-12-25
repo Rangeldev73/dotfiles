@@ -1,0 +1,4 @@
+# Lets game-run switch the platform profile without a password.
+# Only this exact command is allowed: write to platform_profile, nothing else.
+# The name must sort after 10-wheel, because the last matching rule wins.
+%wheel ALL=(root) NOPASSWD: /usr/bin/tee /sys/firmware/acpi/platform_profile
