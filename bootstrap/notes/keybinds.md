@@ -23,6 +23,7 @@ Super = the Windows key.
 |---|---|
 | Super+Arrows | Move focus left/right/up/down |
 | Super+V | Toggle floating for the active window |
+| Super+F | Toggle real fullscreen (hides the bar and borders; use it in games) |
 | Super+J | Toggle split direction (dwindle) |
 | Super+P | Pseudo-tile |
 | Super+left mouse drag | Move a window |

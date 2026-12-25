@@ -199,6 +199,9 @@ Desktop, Steam (multilib, prime-run).
   - If the script is killed (SIGKILL), the profile stays in performance until
     the next reboot or TLP profile change.
 - Marvel's Spider-Man Remastered: VKD3D_FRAME_RATE=72 game-run %command%
-  (72 = half of the 144 Hz panel). High preset, ray tracing off.
+  (72 = half of the 144 Hz panel). High preset, ray tracing off,
+  DLAA, Texture Quality Medium: with High textures VRAM reached 5.6 of 6.1 GB
+  and cutscenes stuttered; smoother after Medium + fullscreen (Super+F).
+  If the game is tiled, its bottom-right corner is cut off: press Super+F.
   Verified 2026-12-25: performance while the game runs, balanced after closing.
 - Optional, not installed: ntsync-autoload (Steam optdepend for NTSync).
